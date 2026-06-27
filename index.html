@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift For Angger</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY FIX */
+body{
+    background:linear-gradient(135deg,#081b3a,#1e3a8a,#60a5fa);
+    overflow:hidden;
+    color:white;
+    position:relative;
+    min-height:100vh;
+}
+
+/* PARTICLES BACKGROUND */
+#particles{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+/* SCREEN FIX */
+.screen{
+    display:none;
+    width:100%;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px;
+    animation:fadeIn 1s ease;
+    z-index:2;
+}
+
+.screen.active{
+    display:flex;
+}
+
+/* GLASS */
+.glass{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 8px 40px rgba(0,0,0,0.35);
+    width:90%;
+    max-width:800px;
+    text-align:center;
+    animation:slideUp 1s ease;
+    position:relative;
+    z-index:3;
+}
+
+/* TEXT */
+h1{ font-size:2rem; margin-bottom:15px; }
+h2{ margin-bottom:15px; }
+p{ line-height:1.8; }
+
+/* INPUT */
+input{
+    width:220px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    margin:15px 0;
+    text-align:center;
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:14px 30px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(90deg,#60a5fa,#2563eb);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(96,165,250,0.8);
+}
+
+/* GIFT */
+.gift{
+    font-size:100px;
+    animation:float 2s infinite ease-in-out;
+}
+
+/* GALLERY */
+.gallery{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:220px;
+    height:280px;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.35);
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(50px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes particleMove{
+    from{transform:translateY(100vh); opacity:0;}
+    50%{opacity:1;}
+    to{transform:translateY(-100px); opacity:0;}
+}
+
+/* MOBILE */
+@media (max-width:768px){
+    h1{font-size:1.5rem;}
+    .gallery img{width:150px;height:200px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- PIN -->
+<section class="screen active" id="pinScreen">
+    <div class="glass">
+        <h1>🔐 Secret Gift</h1>
+        <p>Enter PIN to continue</p>
+        <input type="password" id="pinInput" placeholder="PIN">
+        <br>
+        <button onclick="checkPin()">Open</button>
+    </div>
+</section>
+
+<!-- LOADING -->
+<section class="screen" id="loadingScreen">
+    <div class="glass">
+        <h1>✨ Loading...</h1>
+        <p>Preparing something special for you 💙</p>
+    </div>
+</section>
+
+<!-- GIFT -->
+<section class="screen" id="giftScreen">
+    <div class="glass">
+        <div class="gift">🎁</div>
+        <h1>A Special Gift For You</h1>
+        <button onclick="nextScreen('birthdayScreen')">Open Gift</button>
+    </div>
+</section>
+
+<!-- BIRTHDAY -->
+<section class="screen" id="birthdayScreen">
+    <div class="glass">
+        <h1>🎂 Happy Birthday</h1>
+        <h2>ANGGER DAVA AULIA REVANI 💙</h2>
+        <p>07 / 07 / 2005</p>
+        <button onclick="nextScreen('letterScreen')">Open Letter</button>
+    </div>
+</section>
+
+<!-- LETTER -->
+<section class="screen" id="letterScreen">
+    <div class="glass">
+        <h1>💌 Birthday Letter</h1>
+        <p id="letter"></p>
+        <button onclick="nextScreen('memoryScreen')">Open Memories</button>
+    </div>
+</section>
+
+<!-- MEMORY -->
+<section class="screen" id="memoryScreen">
+    <div class="glass">
+        <h1>📸 Our Memories</h1>
+        <div class="gallery">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+        </div>
+        <button onclick="nextScreen('endScreen')">Next</button>
+    </div>
+</section>
+
+<!-- END -->
+<section class="screen" id="endScreen">
+    <div class="glass">
+        <h1>💙 Happy Birthday</h1>
+        <p>Wishing you all the happiness in the world ✨</p>
+        <p>Thank you for being here.</p>
+        <p>You are special 💙</p>
+    </div>
+</section>
+
+<script>
+const letterText = `Happy Birthday, Angger Dava Aulia Revani 💙
+
+Hari ini adalah hari spesial karena seseorang yang sangat berarti lahir ke dunia.
+Aku bersyukur bisa mengenal kamu dan menjadi bagian dari perjalanan hidupmu.
+
+Di hari ulang tahunmu ini, aku ingin kamu tahu kalau kamu adalah sosok yang sangat berharga.
+Terima kasih karena sudah menjadi dirimu sendiri.
+
+Semoga di umur yang baru ini, semua doa, harapan, dan impianmu bisa terwujud satu per satu.
+
+Kalau suatu hari kamu merasa lelah, ingatlah bahwa kamu sudah sejauh ini dan kamu hebat.
+
+Terima kasih untuk semua kenangan, cerita, tawa, dan momen yang sudah tercipta.
+
+Sekali lagi, selamat ulang tahun, Angger.
+Semoga tahun ini menjadi salah satu tahun terbaik dalam hidupmu.
+
+Happy Birthday 💙`;
+
+function checkPin(){
+    const pin = document.getElementById("pinInput").value;
+
+    if(pin === "070705"){
+        nextScreen("loadingScreen");
+        setTimeout(()=> nextScreen("giftScreen"), 2500);
+    }else{
+        alert("PIN Salah!");
+    }
+}
+
+function nextScreen(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    if(id === "letterScreen") typeWriter();
+}
+
+let i = 0;
+
+function typeWriter(){
+    const target = document.getElementById("letter");
+    target.innerHTML = "";
+    i = 0;
+    typing(target);
+}
+
+function typing(target){
+    if(i < letterText.length){
+        target.innerHTML += (letterText[i] === "\n") ? "<br>" : letterText[i];
+        i++;
+        setTimeout(()=>typing(target),30);
+    }
+}
+
+/* PARTICLES */
+function createParticles(){
+    const particles = document.getElementById("particles");
+
+    for(let i=0;i<40;i++){
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random()*100 + "%";
+        p.style.animationDuration = (Math.random()*4+3) + "s";
+        p.style.animationDelay = Math.random()*5 + "s";
+        particles.appendChild(p);
+    }
+}
+createParticles();
+
+/* FLOWER */
+setInterval(()=>{
+    const f = document.createElement("div");
+    f.innerHTML = "🌸";
+    f.style.position = "absolute";
+    f.style.left = Math.random()*window.innerWidth + "px";
+    f.style.top = "-50px";
+    f.style.fontSize = (Math.random()*20+20) + "px";
+    f.style.transition = "all 6s linear";
+    document.body.appendChild(f);
+
+    setTimeout(()=> f.style.top = window.innerHeight + "px",100);
+    setTimeout(()=> f.remove(),6000);
+},1500);
+</script>
+
+</body>
+</html>
